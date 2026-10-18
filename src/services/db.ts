@@ -1,5 +1,6 @@
 import * as SQLite from 'expo-sqlite';
-import { Experimento, ExperimentoInput } from '../types/bread';
+import { Experimento, ExperimentoInput, Farinha } from '../types/bread';
+import { EXPERIMENTOS_MOCK, FARINHAS_MOCK, SEED_MOCKS } from '../mocks/experimentos';
 
 const db = SQLite.openDatabaseSync('paolab.db');
 
@@ -51,24 +52,35 @@ export const initDatabase = async (): Promise<void> => {
   `);
 };
 
+// Converte uma linha crua do SQLite em um Experimento (faz o parse dos campos JSON)
+const mapRowToExperimento = (row: ExperimentoRow): Experimento => ({
+  id: row.id,
+  nome: row.nome,
+  categoria: row.categoria as Experimento['categoria'],
+  data: row.data,
+  farinha_id: row.farinha_id,
+  farinha_g: row.farinha_g,
+  hidratacao_pct: row.hidratacao_pct,
+  fermentacao_horas: row.fermentacao_horas,
+  inoculacao_levain_pct: row.inoculacao_levain_pct,
+  clima: row.clima_json ? JSON.parse(row.clima_json) : null,
+  avaliacao: JSON.parse(row.avaliacao_json),
+  observacoes: row.observacoes ?? undefined,
+  favorito: Boolean(row.favorito),
+});
+
 export const getExperimentos = async (): Promise<Experimento[]> => {
   const rows = await db.getAllAsync<ExperimentoRow>('SELECT * FROM experimentos ORDER BY id DESC;');
+  return rows.map(mapRowToExperimento);
+};
 
-  return rows.map((row) => ({
-    id: row.id,
-    nome: row.nome,
-    categoria: row.categoria as Experimento['categoria'],
-    data: row.data,
-    farinha_id: row.farinha_id,
-    farinha_g: row.farinha_g,
-    hidratacao_pct: row.hidratacao_pct,
-    fermentacao_horas: row.fermentacao_horas,
-    inoculacao_levain_pct: row.inoculacao_levain_pct,
-    clima: row.clima_json ? JSON.parse(row.clima_json) : null,
-    avaliacao: JSON.parse(row.avaliacao_json),
-    observacoes: row.observacoes ?? undefined,
-    favorito: Boolean(row.favorito),
-  }));
+export const getExperimentoById = async (id: number): Promise<Experimento | null> => {
+  const row = await db.getFirstAsync<ExperimentoRow>('SELECT * FROM experimentos WHERE id = ?;', [id]);
+  return row ? mapRowToExperimento(row) : null;
+};
+
+export const getFarinhaById = async (id: number): Promise<Farinha | null> => {
+  return db.getFirstAsync<Farinha>('SELECT * FROM farinhas WHERE id = ?;', [id]);
 };
 
 export const addExperimento = async (exp: ExperimentoInput): Promise<number> => {
@@ -98,4 +110,28 @@ export const addExperimento = async (exp: ExperimentoInput): Promise<number> => 
 
 export const toggleFavorito = async (id: number, atual: boolean): Promise<void> => {
   await db.runAsync('UPDATE experimentos SET favorito = ? WHERE id = ?;', [atual ? 0 : 1, id]);
+};
+
+// Popula o banco com dados fictícios na primeira execução (apenas se estiver vazio).
+export const seedMocksSeVazio = async (): Promise<void> => {
+  if (!SEED_MOCKS) return;
+
+  const experimentos = await db.getFirstAsync<{ total: number }>('SELECT COUNT(*) AS total FROM experimentos;');
+  if (experimentos && experimentos.total > 0) return;
+
+  const farinhas = await db.getFirstAsync<{ total: number }>('SELECT COUNT(*) AS total FROM farinhas;');
+  if (!farinhas || farinhas.total === 0) {
+    for (const f of FARINHAS_MOCK) {
+      await db.runAsync('INSERT INTO farinhas (nome, marca, proteina_pct, observacoes) VALUES (?, ?, ?, ?);', [
+        f.nome,
+        f.marca,
+        f.proteina_pct,
+        f.observacoes,
+      ]);
+    }
+  }
+
+  for (const exp of EXPERIMENTOS_MOCK) {
+    await addExperimento(exp);
+  }
 };
