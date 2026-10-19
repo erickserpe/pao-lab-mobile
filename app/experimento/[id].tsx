@@ -1,0 +1,112 @@
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { COLORS } from '../../src/constants/theme';
+import { Experimento, Farinha } from '../../src/types/bread';
+import { getExperimentoById, getFarinhaById } from '../../src/services/db';
+import { ClimaCard } from '../../components/ClimaCard';
+import { StatCard } from '../../components/StatCard';
+import { Estrelas } from '../../components/Estrelas';
+
+// Tela de detalhes — rota dinâmica /experimento/[id], aberta a partir das listas.
+export default function DetalhesExperimentoScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const [experimento, setExperimento] = useState<Experimento | null>(null);
+  const [farinha, setFarinha] = useState<Farinha | null>(null);
+  const [carregando, setCarregando] = useState(true);
+
+  useEffect(() => {
+    const carregar = async () => {
+      const exp = await getExperimentoById(Number(id));
+      setExperimento(exp);
+      setFarinha(exp ? await getFarinhaById(exp.farinha_id) : null);
+      setCarregando(false);
+    };
+    carregar();
+  }, [id]);
+
+  if (carregando) {
+    return (
+      <View style={styles.centro}>
+        <ActivityIndicator color={COLORS.buttonPrimary} size="large" />
+      </View>
+    );
+  }
+
+  if (!experimento) {
+    return (
+      <View style={styles.centro}>
+        <Text style={styles.vazio}>Experimento não encontrado.</Text>
+      </View>
+    );
+  }
+
+  const { avaliacao } = experimento;
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.categoria}>{experimento.categoria}</Text>
+      <Text style={styles.titulo}>{experimento.nome}</Text>
+      <Text style={styles.subtitulo}>
+        {experimento.data} · {farinha ? `${farinha.nome} ${farinha.marca} (${farinha.proteina_pct}% prot.)` : 'Farinha não informada'}
+      </Text>
+
+      <View style={styles.linha}>
+        <StatCard valor={`${experimento.hidratacao_pct}%`} rotulo="Hidratação" />
+        <StatCard valor={`${experimento.fermentacao_horas}h`} rotulo="Fermentação" />
+      </View>
+      <View style={styles.linha}>
+        <StatCard valor={`${experimento.farinha_g}g`} rotulo="Farinha" />
+        <StatCard valor={`${experimento.inoculacao_levain_pct}%`} rotulo="Levain" />
+      </View>
+
+      <ClimaCard titulo="Clima da Bancada" clima={experimento.clima ?? null} />
+
+      <Text style={styles.secao}>Avaliação Sensorial</Text>
+      <View style={styles.avaliacao}>
+        <LinhaNota rotulo="Geral" nota={avaliacao.geral} />
+        <LinhaNota rotulo="Miolo" nota={avaliacao.miolo} />
+        <LinhaNota rotulo="Crosta" nota={avaliacao.crosta} />
+      </View>
+
+      {experimento.observacoes ? (
+        <>
+          <Text style={styles.secao}>Notas de Bancada</Text>
+          <Text style={styles.observacoes}>{experimento.observacoes}</Text>
+        </>
+      ) : null}
+    </ScrollView>
+  );
+}
+
+function LinhaNota({ rotulo, nota }: { rotulo: string; nota: number }) {
+  return (
+    <View style={styles.linhaNota}>
+      <Text style={styles.rotuloNota}>{rotulo}</Text>
+      <Estrelas nota={nota} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: COLORS.background, padding: 16 },
+  centro: { flex: 1, backgroundColor: COLORS.background, justifyContent: 'center', alignItems: 'center' },
+  vazio: { color: COLORS.accentSecondary, fontSize: 16 },
+  categoria: { fontSize: 12, fontWeight: 'bold', color: COLORS.accentSecondary, textTransform: 'uppercase' },
+  titulo: { fontSize: 24, fontWeight: 'bold', color: COLORS.textPrimary, marginVertical: 4 },
+  subtitulo: { fontSize: 14, color: COLORS.accentSecondary, marginBottom: 16 },
+  linha: { flexDirection: 'row', gap: 12, marginBottom: 12 },
+  secao: { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 12, marginTop: 8 },
+  avaliacao: {
+    backgroundColor: COLORS.cardBackground,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 16,
+    gap: 10,
+    marginBottom: 12,
+  },
+  linhaNota: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  rotuloNota: { fontSize: 15, color: COLORS.textPrimary, fontWeight: '600' },
+  observacoes: { fontSize: 15, color: COLORS.textPrimary, lineHeight: 22, marginBottom: 40 },
+});
