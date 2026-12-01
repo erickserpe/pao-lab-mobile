@@ -120,17 +120,90 @@ Conforme o app cresce (ver checklist e sprints abaixo), duas mudanças de modela
 
 ## Planejamento de sprints
 
-Cronograma estimado a partir deste Checkpoint 1, em sprints semanais. As prioridades seguem a checklist de "Funcionalidades básicas" acima; as funcionalidades adicionais só entram depois que o MVP estiver fechado e alinhado aos protótipos.
+Cronograma em sprints semanais, revisado no Checkpoint 2. As prioridades seguem a checklist de "Funcionalidades básicas" acima; as funcionalidades adicionais só entram depois que o MVP estiver fechado e alinhado aos protótipos.
 
-| Sprint | Semana(s)    | Entregas                                                                                                                                             | Status       |
-| ------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| CP1    | Semana atual | Documentação: README, protótipos, modelagem do banco e este cronograma                                                                               | ✅ Concluído |
-| 1      | Semana 1     | Avaliação sensorial detalhada (tela própria, notas de geral/miolo/crosta) + migração de `avaliacao_json` para tabela `avaliacoes`                    | ⏳ Planejado |
-| 2      | Semana 2     | CRUD completo: edição e exclusão de experimentos (telas "Detalhes do Experimento" e "Confirmar Exclusão" já prototipadas)                            | ⏳ Planejado |
-| 3      | Semana 3     | Cadastro e seleção de farinhas (marca, % de proteína) e uso no formulário de novo experimento                                                        | ⏳ Planejado |
-| 4      | Semanas 4–5  | Redesign da UI para alinhar com os protótipos do Figma (Painel, Novo Experimento, Laboratório) — maior sprint por envolver todas as telas principais | ⏳ Planejado |
-| 5      | Semana 6     | Estados de borda: laboratório vazio, aviso de clima indisponível, tratamento de erros e mensagens de feedback                                        | ⏳ Planejado |
-| 6      | Semana 7     | Uma funcionalidade adicional (a definir entre sugestão automática de hidratação por clima ou gráficos de evolução)                                   | ⏳ Planejado |
-| 7      | Semana 8     | Testes manuais em dispositivo real/emulador, correções de bugs, revisão final do README e da documentação                                            | ⏳ Planejado |
+Durante o desenvolvimento surgiram tarefas que não estavam previstas no Checkpoint 1 (marcadas como **nova**): a extração de componentes reutilizáveis, o uso de dados fictícios para popular as telas e a migração da navegação para o Expo Router.
+
+| Sprint | Semana(s)    | Entregas                                                                                                                                        | Status          |
+| ------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| CP1    | —            | Documentação: README, protótipos, modelagem do banco e cronograma                                                                               | ✅ Concluído    |
+| 1a     | —            | **Nova:** componentes reutilizáveis (`BotaoPrimario`, `ClimaCard`, `Estrelas`, `ExperimentoCard`, `FormField`, `StatCard`) e mocks — PR #1     | ✅ Concluído    |
+| 1b     | —            | **Nova:** migração da navegação para Expo Router (`_layout` raiz com Stack, grupo de abas `(tabs)` e rota dinâmica `experimento/[id]`)          | ✅ Concluído    |
+| 1c     | —            | **Nova:** correções — umidade do momento atual no clima da bancada e versão do `react-dom` para o `npm install` funcionar em um clone novo      | ✅ Concluído    |
+| CP2    | —            | Entrega parcial: 4 telas navegáveis e estilizadas, populadas com dados fictícios, e este README atualizado                                     | ✅ Concluído    |
+| 2      | Próxima      | CRUD completo: tela "Detalhes do Experimento" ✅ (somente leitura); falta editar e excluir (tela "Confirmar Exclusão")                          | 🔄 Em andamento |
+| 3      | +1 semana    | Avaliação sensorial detalhada (tela própria, notas de geral/miolo/crosta) + migração de `avaliacao_json` para tabela `avaliacoes`               | ⏳ Planejado    |
+| 4      | +1 semana    | Cadastro e seleção de farinhas; no formulário de novo experimento, permitir escolher categoria, farinha e % de levain e salvar o clima do dia | ⏳ Planejado    |
+| 5      | +2 semanas   | Redesign da UI para alinhar com os protótipos do Figma (fontes Fraunces e JetBrains Mono, Painel, Novo Experimento, Laboratório)               | ⏳ Planejado    |
+| 6      | +1 semana    | Estados de borda: laboratório vazio, aviso de clima indisponível, tratamento de erros e mensagens de feedback                                   | ⏳ Planejado    |
+| 7      | +1 semana    | Uma funcionalidade adicional (a definir entre sugestão automática de hidratação por clima ou gráficos de evolução)                              | ⏳ Planejado    |
+| 8      | +1 semana    | Testes manuais em dispositivo real/emulador, correções de bugs, revisão final do README e da documentação                                       | ⏳ Planejado    |
 
 > Cronograma sujeito a ajuste conforme o andamento real do semestre; será revisado a cada checkpoint da disciplina.
+
+## Como executar
+
+```bash
+npm install
+npx expo start
+```
+
+Depois é só abrir no Expo Go (Android/iOS) lendo o QR code, ou pressionar `a` para abrir no emulador Android. Na primeira execução o banco SQLite é criado e populado com fornadas e farinhas fictícias (`src/mocks/experimentos.ts`); para começar com o banco vazio, troque `SEED_MOCKS` para `false`.
+
+## Atualizações desde o último checkpoint
+
+### Telas e navegação
+
+O app usa **Expo Router** com roteamento baseado em arquivos:
+
+| Rota                   | Arquivo                      | Tela                                                                    |
+| ---------------------- | ---------------------------- | ----------------------------------------------------------------------- |
+| `/`                    | `app/(tabs)/index.tsx`       | **Painel** — clima da bancada, estatísticas e fornadas recentes         |
+| `/novo`                | `app/(tabs)/novo.tsx`        | **Novo Pão** — formulário de cadastro com validação de hidratação       |
+| `/laboratorio`         | `app/(tabs)/laboratorio.tsx` | **Laboratório** — histórico completo, com favoritar                     |
+| `/experimento/[id]`    | `app/experimento/[id].tsx`   | **Detalhes do Experimento** — ficha técnica e avaliação sensorial       |
+
+- `app/_layout.tsx` (layout raiz): prepara o banco SQLite antes de montar a navegação e define um `Stack`; as abas ficam em `(tabs)` sem header próprio e os detalhes abrem por cima delas com o título "Detalhes do Experimento".
+- `app/(tabs)/_layout.tsx`: define as `Tabs`, com `title` (título do header e rótulo da aba), ícones do Ionicons e as cores do tema.
+- Navegação entre telas: pelas abas; com `router.push('/experimento/' + id)` ao tocar em um card (Painel e Laboratório); e com `router.navigate('/novo')` e `router.navigate('/laboratorio')` a partir de botões e do alerta de sucesso.
+
+### Recursos dos módulos anteriores aplicados
+
+- **Expo Router:** grupo de rotas `(tabs)`, `Stack` e `Tabs` nos `_layout.tsx`, rota dinâmica `[id]` lida com `useLocalSearchParams` e `useFocusEffect` para recarregar Painel e Laboratório sempre que a aba ganha foco (os números atualizam logo depois de cadastrar uma fornada).
+- **Estilização com `StyleSheet`** e um tema centralizado em `src/constants/theme.ts` (paleta de tons terrosos do design system), usado por todas as telas e componentes.
+- **Componentes do React Native:** `FlatList` para o histórico do Laboratório, `ScrollView` com `RefreshControl` (puxar para atualizar) no Painel, `Pressable` com feedback de toque, `Alert` para validação e confirmação.
+- **Dados:** banco local com `expo-sqlite` (tabelas `farinhas` e `experimentos`) populado na primeira execução com dados fictícios de `src/mocks/experimentos.ts`; clima atual buscado na API **Open-Meteo** com `fetch` e timeout via `AbortController`.
+- **TypeScript:** tipos do domínio em `src/types/bread.ts` (`Experimento`, `Farinha`, `ClimaData`, `AvaliacaoSensorial`) e `ExperimentoInput` derivado com `Omit<Experimento, 'id'>`.
+
+### Boas práticas para componentes reutilizáveis
+
+Os componentes ficam na pasta `components/`:
+
+| Componente        | O que faz                                    | Onde é usado                         |
+| ----------------- | -------------------------------------------- | ------------------------------------ |
+| `BotaoPrimario`   | Botão de ação principal com estado desabilitado | Painel, Novo Pão                  |
+| `ClimaCard`       | Temperatura e umidade, ou aviso de indisponível | Painel, Detalhes                  |
+| `Estrelas`        | Nota exibida como estrelas                   | Detalhes                             |
+| `ExperimentoCard` | Cartão de uma fornada na lista               | Painel, Laboratório                  |
+| `FormField`       | Rótulo + campo de texto                      | Novo Pão (6 campos)                  |
+| `StatCard`        | Métrica com valor grande e legenda           | Painel, Detalhes                     |
+
+Conceitos aplicados:
+
+- **Responsabilidade única:** cada componente faz uma coisa só (exibir uma métrica, um cartão, um campo). Eles não acessam o banco nem a API; recebem tudo por props, e quem busca os dados são as telas.
+- **Props tipadas com TypeScript:** cada componente declara o tipo das suas props (ex.: `ExperimentoCardProps`, `StatCardProps`), então o editor avisa quando uma prop obrigatória falta ou tem o tipo errado.
+- **Valores padrão para props opcionais:** `ClimaCard` (`titulo = 'Ambiente Atual'`), `Estrelas` (`total = 5`, `tamanho = 16`) e `BotaoPrimario` (`desabilitado = false`).
+- **Comportamento configurável por props / callbacks:** `ExperimentoCard` recebe `onPress` e, opcionalmente, `onToggleFavorito`; no Laboratório a estrela favorita e desfavorita, no Painel ela é só informativa. O mesmo componente serve aos dois casos.
+- **Estender as props nativas:** `FormField` aceita todas as props de um `TextInput` (`TextInputProps` + `...inputProps`) e mescla o `style` recebido com o padrão, então funciona tanto para campo numérico quanto para área de texto multilinha.
+- **Composição:** as telas são montadas combinando componentes pequenos (ex.: a tela de Detalhes usa `StatCard`, `ClimaCard` e `Estrelas`).
+- **Reaproveitamento (DRY) e estilo consistente:** antes, Painel e Laboratório repetiam o mesmo JSX e estilos do cartão e do clima; agora usam os mesmos componentes, e todos leem as cores de `COLORS`.
+
+### Fluxo de trabalho no Git
+
+Cada funcionalidade foi feita em uma branch própria e entrou na `main` por Pull Request:
+
+- `feat/componentes-e-mocks` — componentes reutilizáveis e dados fictícios (PR #1)
+- `feat/expo-router` — migração para Expo Router, layouts, abas e tela de detalhes
+- `fix/instalacao-react-dom` — corrige o `npm install` em um clone novo
+- `fix/umidade-clima-atual` — usa a umidade do momento atual no clima da bancada
+- `docs/readme-checkpoint-2` — esta atualização do README
