@@ -54,6 +54,7 @@ export default function RootLayout() {
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="experimento/[id]" options={{ title: 'Detalhes do Experimento' }} />
+      <Stack.Screen name="experimento/editar/[id]" options={{ title: 'Editar Fornada' }} />
       <Stack.Screen name="farinhas/index" options={{ title: 'Despensa de Farinhas' }} />
       <Stack.Screen name="farinhas/cadastro" options={{ title: 'Nova Farinha' }} />
     </Stack>
