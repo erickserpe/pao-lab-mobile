@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../src/constants/theme';
+import { COLORS, FONTS } from '../src/constants/theme';
 import { Experimento } from '../src/types/bread';
 
 type ExperimentoCardProps = {
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   pressionado: { opacity: 0.7 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   categoria: { fontSize: 12, fontWeight: 'bold', color: COLORS.accentSecondary, textTransform: 'uppercase' },
-  titulo: { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginVertical: 4 },
-  detalhes: { fontSize: 14, color: COLORS.textPrimary },
+  titulo: { fontSize: 20, fontFamily: FONTS.titulo, color: COLORS.textPrimary, marginVertical: 4 },
+  detalhes: { fontSize: 13, fontFamily: FONTS.mono, color: COLORS.textPrimary },
   nota: { fontSize: 14, fontWeight: 'bold', color: COLORS.starRating, marginTop: 6 },
 });

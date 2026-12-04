@@ -1,7 +1,7 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../../src/constants/theme';
+import { COLORS, FONTS } from '../../src/constants/theme';
 
 // Layout das abas. O `title` de cada tela define o título do header e o rótulo da aba.
 export default function TabsLayout() {
@@ -10,7 +10,8 @@ export default function TabsLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: COLORS.background },
         headerTintColor: COLORS.textPrimary,
-        headerTitleStyle: { fontWeight: 'bold' },
+        headerTitleStyle: { fontFamily: FONTS.titulo, fontSize: 22 },
+        headerShadowVisible: false,
         tabBarActiveTintColor: COLORS.buttonPrimary,
         tabBarInactiveTintColor: COLORS.accentSecondary,
         tabBarStyle: { backgroundColor: COLORS.cardBackground, borderTopColor: COLORS.border },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../src/constants/theme';
+import { COLORS, FONTS } from '../src/constants/theme';
 import { ClimaData } from '../src/types/bread';
 
 type ClimaCardProps = {
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   titulo: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
   conteudo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-  temperatura: { color: '#FFF', fontSize: 32, fontWeight: 'bold' },
-  umidade: { color: '#E0F2F1', fontSize: 14 },
+  temperatura: { color: '#FFF', fontSize: 32, fontFamily: FONTS.monoForte },
+  umidade: { color: '#E0F2F1', fontSize: 14, fontFamily: FONTS.mono },
   indisponivel: { color: '#E0F2F1', fontStyle: 'italic' },
 });

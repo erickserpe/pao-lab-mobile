@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../src/constants/theme';
+import { COLORS, FONTS } from '../src/constants/theme';
 import { BotaoPrimario } from './BotaoPrimario';
 
 type ConfirmarModalProps = {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 12,
   },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: COLORS.textPrimary, textAlign: 'center' },
+  titulo: { fontSize: 24, fontFamily: FONTS.titulo, color: COLORS.textPrimary, textAlign: 'center' },
   mensagem: { fontSize: 15, color: COLORS.textPrimary, textAlign: 'center', marginTop: 8, lineHeight: 21 },
   botoes: { alignSelf: 'stretch', gap: 10, marginTop: 20 },
 });
