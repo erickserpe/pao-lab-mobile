@@ -6,5 +6,8 @@ export const COLORS = {
   border: '#D8CDBB',
   accentSecondary: '#8B5E34',
   weather: '#155E63',
+  weatherLight: '#E3F1EF',
   starRating: '#8A5A00',
+  danger: '#A12A2A',
+  dangerLight: '#FBEBEB',
 };

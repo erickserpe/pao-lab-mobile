@@ -83,6 +83,57 @@ export const getFarinhaById = async (id: number): Promise<Farinha | null> => {
   return db.getFirstAsync<Farinha>('SELECT * FROM farinhas WHERE id = ?;', [id]);
 };
 
+// ---------- Farinhas ----------
+
+export type FarinhaInput = Omit<Farinha, 'id'>;
+
+// Farinha + quantas fornadas usam cada uma (para a lista da despensa)
+export interface FarinhaComUso extends Farinha {
+  total_fornadas: number;
+}
+
+export const getFarinhas = async (): Promise<FarinhaComUso[]> => {
+  return db.getAllAsync<FarinhaComUso>(
+    `SELECT f.*, COUNT(e.id) AS total_fornadas
+       FROM farinhas f
+       LEFT JOIN experimentos e ON e.farinha_id = f.id
+      GROUP BY f.id
+      ORDER BY f.nome COLLATE NOCASE;`,
+  );
+};
+
+export const addFarinha = async (f: FarinhaInput): Promise<number> => {
+  const result = await db.runAsync(
+    'INSERT INTO farinhas (nome, marca, proteina_pct, observacoes) VALUES (?, ?, ?, ?);',
+    [f.nome, f.marca, f.proteina_pct, f.observacoes ?? null],
+  );
+  return result.lastInsertRowId;
+};
+
+export const updateFarinha = async (id: number, f: FarinhaInput): Promise<void> => {
+  await db.runAsync('UPDATE farinhas SET nome = ?, marca = ?, proteina_pct = ?, observacoes = ? WHERE id = ?;', [
+    f.nome,
+    f.marca,
+    f.proteina_pct,
+    f.observacoes ?? null,
+    id,
+  ]);
+};
+
+// Só exclui se nenhuma fornada usa a farinha — devolve quantas fornadas impediram a exclusão.
+export const deleteFarinha = async (id: number): Promise<{ ok: boolean; emUso: number }> => {
+  const uso = await db.getFirstAsync<{ total: number }>(
+    'SELECT COUNT(*) AS total FROM experimentos WHERE farinha_id = ?;',
+    [id],
+  );
+  const emUso = uso?.total ?? 0;
+  if (emUso > 0) return { ok: false, emUso };
+  await db.runAsync('DELETE FROM farinhas WHERE id = ?;', [id]);
+  return { ok: true, emUso: 0 };
+};
+
+// ---------- Experimentos ----------
+
 export const addExperimento = async (exp: ExperimentoInput): Promise<number> => {
   const result = await db.runAsync(
     `INSERT INTO experimentos (
