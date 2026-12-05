@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { COLORS } from '../../src/constants/theme';
+import { COLORS, FONTS } from '../../src/constants/theme';
 import { Experimento, Farinha } from '../../src/types/bread';
 import { deleteExperimento, getExperimentoById, getFarinhaById } from '../../src/services/db';
 import { ClimaCard } from '../../components/ClimaCard';
@@ -127,10 +127,10 @@ const styles = StyleSheet.create({
   centro: { flex: 1, backgroundColor: COLORS.background, justifyContent: 'center', alignItems: 'center' },
   vazio: { color: COLORS.accentSecondary, fontSize: 16 },
   categoria: { fontSize: 12, fontWeight: 'bold', color: COLORS.accentSecondary, textTransform: 'uppercase' },
-  titulo: { fontSize: 24, fontWeight: 'bold', color: COLORS.textPrimary, marginVertical: 4 },
+  titulo: { fontSize: 30, fontFamily: FONTS.tituloForte, color: COLORS.textPrimary, marginVertical: 4 },
   subtitulo: { fontSize: 14, color: COLORS.accentSecondary, marginBottom: 16 },
   linha: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  secao: { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 12, marginTop: 8 },
+  secao: { fontSize: 22, fontFamily: FONTS.titulo, color: COLORS.textPrimary, marginBottom: 12, marginTop: 8 },
   avaliacao: {
     backgroundColor: COLORS.cardBackground,
     borderRadius: 8,

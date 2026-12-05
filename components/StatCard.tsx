@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '../src/constants/theme';
+import { COLORS, FONTS } from '../src/constants/theme';
 
 type StatCardProps = {
   valor: string | number;
@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     alignItems: 'center',
   },
-  valor: { fontSize: 24, fontWeight: 'bold', color: COLORS.buttonPrimary },
+  valor: { fontSize: 24, fontFamily: FONTS.monoForte, color: COLORS.buttonPrimary },
   rotulo: { fontSize: 12, color: COLORS.accentSecondary, marginTop: 4, textAlign: 'center' },
 });

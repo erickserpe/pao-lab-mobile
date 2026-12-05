@@ -1,14 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { COLORS } from '../src/constants/theme';
+import { useFonts } from 'expo-font';
+import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
+import { Fraunces_700Bold } from '@expo-google-fonts/fraunces/700Bold';
+import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono/500Medium';
+import { JetBrainsMono_700Bold } from '@expo-google-fonts/jetbrains-mono/700Bold';
+import { COLORS, FONTS } from '../src/constants/theme';
 import { initDatabase, seedMocksSeVazio } from '../src/services/db';
 
-// Layout raiz: prepara o banco local antes de montar a navegação.
+// Layout raiz: carrega as fontes do design system e prepara o banco local antes de montar a navegação.
 // Define a pilha principal — as abas ficam em "(tabs)" e os detalhes abrem por cima delas.
 export default function RootLayout() {
   const [pronto, setPronto] = useState(false);
   const [erroDb, setErroDb] = useState<string | null>(null);
+  // Se as fontes falharem, o app segue com a fonte do sistema em vez de travar
+  const [fontesCarregadas, erroFontes] = useFonts({
+    Fraunces_600SemiBold,
+    Fraunces_700Bold,
+    JetBrainsMono_500Medium,
+    JetBrainsMono_700Bold,
+  });
 
   useEffect(() => {
     const preparar = async () => {
@@ -25,7 +37,7 @@ export default function RootLayout() {
     preparar();
   }, []);
 
-  if (!pronto) {
+  if (!pronto || (!fontesCarregadas && !erroFontes)) {
     return (
       <View style={styles.centro}>
         <ActivityIndicator color={COLORS.buttonPrimary} size="large" />
@@ -48,7 +60,8 @@ export default function RootLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: COLORS.background },
         headerTintColor: COLORS.textPrimary,
-        headerTitleStyle: { fontWeight: 'bold' },
+        headerTitleStyle: { fontFamily: FONTS.titulo, fontSize: 20 },
+        headerShadowVisible: false,
         contentStyle: { backgroundColor: COLORS.background },
       }}
     >

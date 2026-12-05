@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { COLORS } from '../src/constants/theme';
+import { COLORS, FONTS } from '../src/constants/theme';
 import { CategoriaPao, ClimaData, ExperimentoInput, Farinha } from '../src/types/bread';
 import { getFarinhas } from '../src/services/db';
 import { fetchClimaAtual } from '../src/services/weather';
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   climaCarregando: { backgroundColor: COLORS.weatherLight, borderRadius: 12, padding: 16, marginBottom: 20 },
   climaCarregandoTexto: { color: COLORS.weather, fontStyle: 'italic' },
   secao: { fontSize: 14, fontWeight: 'bold', color: COLORS.textPrimary, marginTop: 16, marginBottom: 6 },
-  secaoTopo: { marginTop: 24, fontSize: 16 },
+  secaoTopo: { marginTop: 24, fontSize: 20, fontFamily: FONTS.titulo, fontWeight: 'normal' },
   secaoLinha: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   link: { color: COLORS.accentSecondary, textDecorationLine: 'underline', marginBottom: 6 },
   aviso: { color: COLORS.accentSecondary, fontStyle: 'italic' },
