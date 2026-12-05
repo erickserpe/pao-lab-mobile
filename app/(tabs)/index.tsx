@@ -55,6 +55,7 @@ export default function PainelScreen() {
 
       <View style={styles.acao}>
         <BotaoPrimario titulo="Registrar Nova Fornada" onPress={() => router.navigate('/novo')} />
+        <BotaoPrimario titulo="Despensa de Farinhas" variante="secundario" onPress={() => router.push('/farinhas')} />
       </View>
     </ScrollView>
   );
@@ -64,5 +65,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background, padding: 16 },
   secao: { fontSize: 18, fontWeight: 'bold', color: COLORS.textPrimary, marginBottom: 12, marginTop: 8 },
   linha: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  acao: { marginTop: 8, marginBottom: 40 },
+  acao: { marginTop: 8, marginBottom: 40, gap: 10 },
 });
