@@ -159,6 +159,35 @@ export const addExperimento = async (exp: ExperimentoInput): Promise<number> => 
   return result.lastInsertRowId;
 };
 
+export const updateExperimento = async (id: number, exp: ExperimentoInput): Promise<void> => {
+  await db.runAsync(
+    `UPDATE experimentos SET
+      nome = ?, categoria = ?, data = ?, farinha_id = ?, farinha_g = ?, hidratacao_pct = ?,
+      fermentacao_horas = ?, inoculacao_levain_pct = ?, clima_json = ?, avaliacao_json = ?,
+      observacoes = ?, favorito = ?
+     WHERE id = ?;`,
+    [
+      exp.nome,
+      exp.categoria,
+      exp.data,
+      exp.farinha_id,
+      exp.farinha_g,
+      exp.hidratacao_pct,
+      exp.fermentacao_horas,
+      exp.inoculacao_levain_pct,
+      exp.clima ? JSON.stringify(exp.clima) : null,
+      JSON.stringify(exp.avaliacao),
+      exp.observacoes || '',
+      exp.favorito ? 1 : 0,
+      id,
+    ],
+  );
+};
+
+export const deleteExperimento = async (id: number): Promise<void> => {
+  await db.runAsync('DELETE FROM experimentos WHERE id = ?;', [id]);
+};
+
 export const toggleFavorito = async (id: number, atual: boolean): Promise<void> => {
   await db.runAsync('UPDATE experimentos SET favorito = ? WHERE id = ?;', [atual ? 0 : 1, id]);
 };
