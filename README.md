@@ -17,11 +17,15 @@ Com o PaoLab, o usuário consegue comparar fornadas diferentes, identificar padr
 - [x] Marcar/desmarcar experimentos como favoritos
 - [x] Painel com estatísticas gerais (total de fornadas, nota média)
 - [x] Captura automática do clima atual (temperatura e umidade) via Open-Meteo
-- [ ] Avaliação sensorial detalhada por experimento (miolo, crosta, geral) com formulário próprio
-- [ ] Edição e exclusão de experimentos já cadastrados
-- [ ] Cadastro e seleção de farinhas específicas (marca, % de proteína) por experimento
+- [x] Avaliação sensorial detalhada por experimento (miolo, crosta, geral) — feita dentro do formulário da fornada, com estrelas de 1 a 5 (ver justificativa nas sprints)
+- [x] Edição e exclusão de experimentos já cadastrados
+- [x] Cadastro e seleção de farinhas específicas (marca, % de proteína) por experimento
+- [x] **Nova:** busca e filtros no Laboratório (Todos, Favoritos e por categoria)
+- [x] **Nova:** validação de todos os campos numéricos e obrigatórios, com a mensagem no próprio campo
 
 ### Funcionalidades adicionais (trabalhos futuros)
+
+Nenhuma das funcionalidades adicionais entrou nesta versão. A prioridade foi fechar o MVP completo (todas as operações sobre a modelagem de dados) e aproximar o visual dos protótipos. As justificativas estão na seção "Planejamento de sprints".
 
 - [ ] Conta de usuário (login, cadastro, recuperação de senha)
 - [ ] Perfil do usuário (visualizar e editar)
@@ -120,26 +124,59 @@ Conforme o app cresce (ver checklist e sprints abaixo), duas mudanças de modela
 
 ## Planejamento de sprints
 
-Cronograma em sprints semanais, revisado no Checkpoint 2. As prioridades seguem a checklist de "Funcionalidades básicas" acima; as funcionalidades adicionais só entram depois que o MVP estiver fechado e alinhado aos protótipos.
+Situação final de cada sprint. As tarefas marcadas como **nova** não estavam previstas no Checkpoint 1 e surgiram durante o desenvolvimento.
 
-Durante o desenvolvimento surgiram tarefas que não estavam previstas no Checkpoint 1 (marcadas como **nova**): a extração de componentes reutilizáveis, o uso de dados fictícios para popular as telas e a migração da navegação para o Expo Router.
+| Sprint | Entregas | Status |
+| ------ | -------- | ------ |
+| CP1 | Documentação: README, protótipos, modelagem do banco e cronograma | ✅ Concluído |
+| 1a | **Nova:** componentes reutilizáveis e dados fictícios (mocks) — PR #1 | ✅ Concluído |
+| 1b | **Nova:** migração da navegação para Expo Router — PR #2 | ✅ Concluído |
+| 1c | **Nova:** correções no `npm install` (versão do `react-dom`) e na umidade do clima — PRs #3 e #4 | ✅ Concluído |
+| CP2 | Entrega parcial: telas navegáveis e README atualizado — PR #5 | ✅ Concluído |
+| 2 | CRUD completo de fornadas: tela "Detalhes do Experimento", edição (reaproveitando o formulário) e exclusão com a tela "Confirmar Exclusão" | ✅ Concluído |
+| 3 | Avaliação sensorial: notas de geral, miolo e crosta com estrelas de 1 a 5 | ✅ Concluído, com ajuste (ver abaixo) |
+| 4 | Despensa de farinhas: listar, cadastrar, editar e excluir; escolha da farinha, da categoria e do levain no formulário; clima salvo na fornada | ✅ Concluído |
+| 5 | Visual alinhado aos protótipos: fontes Fraunces e JetBrains Mono, "Experimento em Destaque" no Painel, busca e filtros no Laboratório | ✅ Concluído (parcial em relação ao Figma, ver abaixo) |
+| 6 | Estados de borda: laboratório vazio, aviso de clima indisponível, farinha em uso, mensagens de erro nos campos | ✅ Concluído |
+| 7 | Uma funcionalidade adicional (sugestão de hidratação por clima ou gráficos de evolução) | ❌ Não implementado (ver abaixo) |
+| 8 | Build do APK com EAS, Release no GitHub, revisão do README | ✅ Concluído |
+| — | Telas de conta (login, cadastro, recuperar senha), perfil e configurações (blocos A e D dos protótipos) | ❌ Não implementado (ver abaixo) |
 
-| Sprint | Semana(s)    | Entregas                                                                                                                                        | Status          |
-| ------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| CP1    | —            | Documentação: README, protótipos, modelagem do banco e cronograma                                                                               | ✅ Concluído    |
-| 1a     | —            | **Nova:** componentes reutilizáveis (`BotaoPrimario`, `ClimaCard`, `Estrelas`, `ExperimentoCard`, `FormField`, `StatCard`) e mocks — PR #1     | ✅ Concluído    |
-| 1b     | —            | **Nova:** migração da navegação para Expo Router (`_layout` raiz com Stack, grupo de abas `(tabs)` e rota dinâmica `experimento/[id]`)          | ✅ Concluído    |
-| 1c     | —            | **Nova:** correções — umidade do momento atual no clima da bancada e versão do `react-dom` para o `npm install` funcionar em um clone novo      | ✅ Concluído    |
-| CP2    | —            | Entrega parcial: 4 telas navegáveis e estilizadas, populadas com dados fictícios, e este README atualizado                                     | ✅ Concluído    |
-| 2      | Próxima      | CRUD completo: tela "Detalhes do Experimento" ✅ (somente leitura); falta editar e excluir (tela "Confirmar Exclusão")                          | 🔄 Em andamento |
-| 3      | +1 semana    | Avaliação sensorial detalhada (tela própria, notas de geral/miolo/crosta) + migração de `avaliacao_json` para tabela `avaliacoes`               | ⏳ Planejado    |
-| 4      | +1 semana    | Cadastro e seleção de farinhas; no formulário de novo experimento, permitir escolher categoria, farinha e % de levain e salvar o clima do dia | ⏳ Planejado    |
-| 5      | +2 semanas   | Redesign da UI para alinhar com os protótipos do Figma (fontes Fraunces e JetBrains Mono, Painel, Novo Experimento, Laboratório)               | ⏳ Planejado    |
-| 6      | +1 semana    | Estados de borda: laboratório vazio, aviso de clima indisponível, tratamento de erros e mensagens de feedback                                   | ⏳ Planejado    |
-| 7      | +1 semana    | Uma funcionalidade adicional (a definir entre sugestão automática de hidratação por clima ou gráficos de evolução)                              | ⏳ Planejado    |
-| 8      | +1 semana    | Testes manuais em dispositivo real/emulador, correções de bugs, revisão final do README e da documentação                                       | ⏳ Planejado    |
+### Justificativas
 
-> Cronograma sujeito a ajuste conforme o andamento real do semestre; será revisado a cada checkpoint da disciplina.
+- **Avaliação sensorial sem tela própria e sem tabela `avaliacoes`:** as três notas ficaram dentro do formulário da fornada, em vez de uma tela separada como no protótipo C3. Assim o padeiro avalia tudo num passo só, o que fez mais sentido no uso real, na cozinha. Por isso a avaliação continua salva como JSON na própria tabela `experimentos` (relação 1:1), e a migração para a tabela `avaliacoes`, prevista no Checkpoint 1, não foi necessária. Os perfis aromáticos (chips de "acidez lática", "amendoado"...) do protótipo ficaram para uma versão futura.
+- **Blends de farinhas (tabela N:N `experimento_farinhas`):** não implementado. Cada fornada continua com uma farinha base (`farinha_id`), o que cobre a maior parte dos pães registrados até agora; os blends ficam como evolução futura.
+- **Login, perfil e configurações (blocos A e D):** o app é offline-first e guarda tudo num banco local do aparelho, sem servidor. Uma conta de usuário só faria sentido com sincronização em nuvem, que está fora do escopo do semestre. Por isso essas telas ficaram só no protótipo.
+- **Funcionalidade adicional da sprint 7:** o tempo da sprint foi usado para completar o CRUD de farinhas e de fornadas, que eram requisitos do MVP e não estavam prontos no Checkpoint 2. A sugestão de hidratação por clima e os gráficos ficam como próximos passos.
+- **Diferenças visuais em relação ao Figma:** as telas usam a paleta, as fontes e a estrutura dos protótipos, mas alguns detalhes ficaram mais simples, como as fotos das fornadas (o app não tem câmera nesta versão), o botão central flutuante da barra de abas e a tela de sucesso separada (substituída por um alerta com atalhos).
+
+## Modelagem de dados: previsto x implementado
+
+O esquema do banco é o mesmo previsto no Checkpoint 1: as tabelas `farinhas` e `experimentos`, com clima e avaliação em JSON. O que mudou foi o uso: no Checkpoint 2 a tabela `farinhas` não tinha telas e toda fornada usava a farinha nº 1. Agora as duas tabelas têm todas as operações.
+
+| Operação | `experimentos` | `farinhas` |
+| -------- | -------------- | ---------- |
+| Criar | Novo Pão | Nova Farinha |
+| Listar | Laboratório (com busca e filtros) e Painel | Despensa de Farinhas (com o total de fornadas de cada uma, via `LEFT JOIN`) |
+| Ver | Ficha técnica (com a farinha da fornada) | Edição da farinha |
+| Editar | Editar Registro (mesmo formulário do cadastro) | Toque na farinha da despensa |
+| Excluir | Excluir Experimento, com confirmação | Ícone de lixeira, com confirmação; bloqueado se a farinha estiver em uso |
+| Atualizar um campo | Favoritar/desfavoritar no Laboratório | — |
+
+### Validações
+
+| Campo | Regra |
+| ----- | ----- |
+| Nome da fornada | Obrigatório, mínimo 2 letras |
+| Farinha base | Obrigatória (escolhida da despensa) |
+| Farinha (g) | De 50 g a 5000 g |
+| Hidratação | De 50% a 100% |
+| Fermentação | De 1 h a 96 h |
+| Levain | De 0% a 50% |
+| Notas de geral, miolo e crosta | Obrigatórias, de 1 a 5 estrelas |
+| Nome e marca da farinha | Obrigatórios |
+| Proteína da farinha | De 5% a 20% (aceita vírgula, ex.: 13,5) |
+| Excluir farinha | Bloqueado enquanto alguma fornada usar a farinha |
 
 ## Como executar
 
@@ -150,7 +187,51 @@ npx expo start
 
 Depois é só abrir no Expo Go (Android/iOS) lendo o QR code, ou pressionar `a` para abrir no emulador Android. Na primeira execução o banco SQLite é criado e populado com fornadas e farinhas fictícias (`src/mocks/experimentos.ts`); para começar com o banco vazio, troque `SEED_MOCKS` para `false`.
 
-## Atualizações desde o último checkpoint
+## Build do APK
+
+O APK de Android está disponível na página de [Releases](https://github.com/erickserpe/pao-lab-mobile/releases) do repositório. Para gerar de novo:
+
+```bash
+npm install -g eas-cli
+eas login
+eas build -p android --profile preview
+```
+
+O perfil `preview` do `eas.json` gera um `.apk` que pode ser instalado direto no celular.
+
+## Entrega final: o que mudou desde o Checkpoint 2
+
+### Novas telas
+
+| Rota | Arquivo | Tela |
+| ---- | ------- | ---- |
+| `/farinhas` | `app/farinhas/index.tsx` | **Despensa de Farinhas** — lista com proteína e uso em fornadas |
+| `/farinhas/cadastro` | `app/farinhas/cadastro.tsx` | **Nova Farinha / Editar Farinha** — mesmo formulário, com `?id=` para editar |
+| `/experimento/editar/[id]` | `app/experimento/editar/[id].tsx` | **Editar Fornada** — reaproveita o formulário do cadastro |
+
+### Novos componentes
+
+| Componente | O que faz | Onde é usado |
+| ---------- | --------- | ------------ |
+| `ExperimentoForm` | Formulário completo da fornada, com validação | Novo Pão, Editar Fornada |
+| `ChipSelect` | Escolha de uma opção em chips (genérico em TypeScript) | Categoria e farinha no formulário, filtros do Laboratório |
+| `ConfirmarModal` | Folha de confirmação para ações destrutivas | Excluir fornada, excluir farinha |
+| `FarinhaCard` | Cartão de uma farinha na despensa | Despensa de Farinhas |
+
+Componentes que ganharam recursos: `Estrelas` aceita `onChange` e vira campo de nota; `FormField` mostra `dica` e `erro`; `BotaoPrimario` ganhou as variantes `secundario` e `perigo`.
+
+### Fluxo de trabalho no Git
+
+Cada funcionalidade entrou na `main` por Pull Request, a partir de uma branch própria:
+
+- `feat/farinhas` — despensa de farinhas
+- `feat/formulario-completo` — formulário completo e validações
+- `feat/editar-excluir-fornada` — edição e exclusão de fornadas
+- `feat/visual-figma` — fontes e ajustes de visual
+- `chore/build-apk` — configuração do build com EAS
+- `docs/readme-final` — esta atualização do README
+
+## Atualizações do Checkpoint 2
 
 ### Telas e navegação
 
