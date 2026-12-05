@@ -27,6 +27,12 @@
       "expo-router",
       "expo-sqlite"
     ],
-    "scheme": "paolab"
+    "scheme": "paolab",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a7ac8dbc-6621-420d-9932-a4bdee6d3fb0"
+      }
+    }
   }
 }
